@@ -1,0 +1,78 @@
+Generic single-database configuration.
+
+## Alembic Commands
+
+### Creating a New Migration
+
+To create a new migration after making changes to your models:
+
+```bash
+# Create a new migration with auto-detection
+alembic revision --autogenerate -m "description of changes"
+
+# Create an empty migration (manual)
+alembic revision -m "description of changes"
+```
+
+### Updating the Database
+
+To apply migrations and update the database:
+
+```bash
+# Upgrade to the latest version
+alembic upgrade head
+
+# Upgrade to a specific revision
+alembic upgrade <revision_id>
+
+# Upgrade one step forward
+alembic upgrade +1
+```
+
+### Downgrading the Database
+
+To rollback migrations:
+
+```bash
+# Downgrade to the previous version
+alembic downgrade -1
+
+# Downgrade to a specific revision
+alembic downgrade <revision_id>
+
+# Downgrade to base (remove all migrations)
+alembic downgrade base
+```
+
+### Viewing Migration Status
+
+```bash
+# Show current revision
+alembic current
+
+# Show migration history
+alembic history
+
+# Show detailed history
+alembic history --verbose
+```
+
+### Other Useful Commands
+
+```bash
+# Show SQL for a migration (without executing)
+alembic upgrade head --sql
+
+# Show SQL for downgrade
+alembic downgrade -1 --sql
+
+# Check if database is up to date
+alembic check
+```
+
+### Common Workflow
+
+1. Make changes to `models.py`
+2. Create a new migration: `alembic revision --autogenerate -m "your message"`
+3. Review the generated migration file in `alembic/versions/`
+4. Apply the migration: `alembic upgrade head`
